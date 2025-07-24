@@ -1,10 +1,10 @@
 # Apollo Heat Pump configuration for Home Assistant
 
-[Apollo Heat Pumps](https://apolloheatpumps.com/) sells air-source heat pumps for a DIY audience. My (2023 model) heat pump comes with a Carel control pad, which speaks modbus protocol. The HP also comes with an EW11 modbus/ethernet translator that sends HP data to a remote server, which in turn enables status monitoring and control via a phone app (Heat Pump Mate). The EW11 comes configured in a way that is invisible to the Home Assistant ModBus integration, but it can be configured so as to be visible.
+[Apollo Heat Pumps](https://apolloheatpumps.com/) sells air-source heat pumps for a DIY audience. My (2023 model) heat pump comes with a Carel control pad, which speaks modbus protocol. The HP also comes with an EW11 modbus/ethernet translator that sends HP data to a remote server, which in turn enables status monitoring and control via a phone app, [Heat Pump Mate](https://play.google.com/store/apps/details?id=com.fantastic.mate&hl=en). The EW11 comes configured in a way that is invisible to the Home Assistant ModBus integration, but it can be configured so as to be visible.
 
 ## Configuring EW11 for Home Assistant
 
-My EW11 lives at a static IP address of ??:??:??:54 - YMMV. It's important that it's a static IP because you'll need to put it in your HA modbus config file. Point your browser at that address and you should see a login prompt. After some trial & error I decoded the default login/pw to be admin/admin. It comes from Apollo already configured for remote data logging. Preserve that default setup by making a backup on the 'OTHERS' tab before making any changes. The phone app does not co-exist with HA integration, and it's useful to be able to toggle back to the phone app on occasion.
+My EW11 lives at a static IP address of ??:??:??:54 - YMMV. It's important that it's a static IP because you'll need to put it in your HA modbus config file. Point your browser at that address and you should see a login prompt. After some trial & error I decoded the default login/pw to be admin/admin. It comes from Apollo already configured for remote data logging. Preserve that default setup by making a backup on the **OTHERS** tab before making any changes. The phone app does not co-exist with HA integration, and it's useful to be able to toggle back to the phone app on occasion.
 
 1. The first change to make is on the **SERIAL PORT SETTINGS** tab. Change the protocol from **None** to **Modbus**. This is what my setup looked like after this change.
 
